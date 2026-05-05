@@ -1,0 +1,18 @@
+# @package _global_
+model:
+  name: baseline
+  tfidf:
+    max_features: 50000
+    ngram_range: [1, 2]
+    sublinear_tf: true
+    min_df: 2
+  xgboost:
+    n_estimators: 500
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    use_label_encoder: false
+    eval_metric: mlogloss
+    tree_method: hist
+    device: cpu

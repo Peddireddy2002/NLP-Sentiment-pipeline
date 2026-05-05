@@ -1,0 +1,25 @@
+defaults:
+  - model: transformer
+  - training: default
+  - _self_
+
+project:
+  name: nlp-sentiment-pipeline
+  seed: 42
+  mlflow_tracking_uri: "http://localhost:5000"
+  experiment_name: "sentiment-intent-classification"
+
+data:
+  dataset_name: "dair-ai/emotion"   # HuggingFace Hub dataset
+  text_column: "text"
+  label_column: "label"
+  max_length: 256
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  cache_dir: "data/processed"
+
+paths:
+  models_dir: "models/"
+  logs_dir: "logs/"
+  reports_dir: "reports/"

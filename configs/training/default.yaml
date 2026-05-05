@@ -1,0 +1,15 @@
+# @package _global_
+training:
+  epochs: 4
+  batch_size: 32
+  lr: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  gradient_clip: 1.0
+  accumulation_steps: 2
+  mixed_precision: true       # bf16 on Ampere+, fp16 otherwise
+  early_stopping_patience: 2
+  save_best_only: true
+  metric_for_best: "f1_macro"
+  dataloader_num_workers: 4
+  log_every_n_steps: 50
